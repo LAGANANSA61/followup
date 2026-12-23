@@ -1,13 +1,5 @@
 
 
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html>
 <style>
@@ -207,6 +199,7 @@ input, select {
   <input type="email" id="loginEmail" placeholder="Email address">
   <input type="password" id="loginPassword" placeholder="Password">
   <button type="button" onclick="signIn()">Sign In</button>
+  <button type="button" onclick="resetPassword()">Forgot Password?</button>
 
   <p id="authMessage"></p>
 </div>
@@ -1211,7 +1204,24 @@ document.getElementById("authSection").style.display = "none";
 document.getElementById("dashboardSection").style.display = "block";
   }
 }
+async function resetPassword() {
+  const email = document.getElementById("loginEmail").value.trim();
 
+  if (!email) {
+    alert("Please enter your email address first.");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://laganansa61.github.io/followup/"
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert("Password recovery email sent. Please check your inbox.");
+  }
+}
 async function signOut() {
   const { error } = await supabaseClient.auth.signOut();
 
@@ -1252,6 +1262,8 @@ checkLogin();
 
 </body>
 </html>
+
+
 
 
 
