@@ -1,0 +1,1270 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+    padding: 20px;
+    max-width: 650px;
+    margin: auto;
+  }
+
+  h1 {
+    color: #2457a7;
+  }
+
+  button {
+    background: #2457a7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    margin: 5px;
+    cursor: pointer;
+  }
+
+  input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    margin: 5px 0;
+  }
+
+  li {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px #00000010;
+  }
+  #dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+#dashboard p {
+  background: white;
+  padding: 18px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #00000012;
+  margin: 0;
+  font-weight: bold;
+}
+#reminders {
+  background: #e3f2fd;
+  border-left: 5px solid #2457a7;
+  padding: 12px;
+  margin: 15px 0;
+  border-radius: 8px;
+}
+
+#reminders:empty {
+  display: none;
+}
+#message {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 7px;
+  color: #2457a7;
+  font-weight: bold;
+}
+button {
+  padding: 12px 16px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #2457a7;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+#addButton {
+  background: #16803c;
+  color: white;
+  font-weight: bold;
+  padding: 14px 20px;
+  font-size: 17px;
+  width: 100%;
+  margin-top: 12px;
+}
+#customerList > div {
+  background: white;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+#monthlyReport {
+  background: #ffffff;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  border-left: 5px solid #16803c;
+}
+
+#monthlyReport p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.brand-icon {
+  background: #16803c;
+  color: white;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.brand h1 {
+  margin: 0;
+  color: #2457a7;
+}
+
+.brand p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+#companyName {
+  color: #16803c;
+  font-weight: bold;
+  font-size: 17px;
+  margin: 4px 0;
+}
+.overdue-reminder {
+  background: #ffebee;
+  color: #b71c1c;
+  border-left: 5px solid #d32f2f;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.today-reminder {
+  background: #e8f5e9;
+  color: #1b5e20;
+  border-left: 5px solid #2e7d32;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  font-weight: bold;
+}
+</style>
+<style>
+  #dashboardSection {
+    display: none;
+  }
+</style>
+<head>
+  <title>FollowUp App</title>
+</head>
+<body>
+<div id="authSection">
+  <h2>Welcome to FollowUp</h2>
+
+  <h3>Create Account</h3>
+  <input type="email" id="signupEmail" placeholder="Email address">
+  <input type="password" id="signupPassword" placeholder="Password">
+  <button type="button" onclick="signUp()">Create Account</button>
+
+  <hr>
+
+  <h3>Sign In</h3>
+  <input type="email" id="loginEmail" placeholder="Email address">
+  <input type="password" id="loginPassword" placeholder="Password">
+  <button type="button" onclick="signIn()">Sign In</button>
+
+  <p id="authMessage"></p>
+</div>
+
+  <div class="brand">
+  <div class="brand-icon">✓</div>
+  <div>
+    <h1>FollowUp</h1>
+    <p id="companyName">My Business</p>
+    <button onclick="changeCompanyName()">Edit Company Name</button>
+    <p>Your customers. Your relationships. Your growth.</p>
+  </div>
+</div>
+  <p>Your customer follow-up tracker</p>
+  <div id="reminders"></div>
+  <h3>Customer Reminders Due</h3>
+<div id="dueReminders"></div>
+  <div id="message"></div>
+<h2>Dashboard</h2>
+<h3>Monthly Follow-up Report</h3>
+<div id="monthlyReport"></div>
+<button onclick="downloadMonthlyReport()">Download Monthly Report</button>
+<h3>Communication Summary Report</h3>
+<div id="communicationReport"></div>
+<h3>Customer Response Rate Report</h3>
+<div id="responseRateReport"></div>
+
+<h3>Monthly Completed Reminders</h3>
+<div id="completedRemindersReport"></div>
+
+<button onclick="downloadCompletedRemindersReport()">
+  Download Completed Reminders Report
+</button>
+<h3>Customer Performance Report</h3>
+
+<div id="customerPerformanceReport"></div>
+<div id="conversionRate"></div>
+<div id="dashboard">
+  <p>Total customers: <span id="totalCustomers">0</span></p>
+  <p>Need follow-up: <span id="neededCustomers">0</span></p>
+  <p>Overdue: <span id="overdueCustomers">0</span></p>
+  <p>Contacted: <span id="contactedCustomers">0</span></p>
+</div>
+  <h2>Add a customer</h2>
+  <input id="customerName" type="text"
+         placeholder="Enter customer name">
+  <p>Choose a follow-up date:</p>
+  <input id="followUpDate" type="date">
+  <button id="addButton" onclick="addCustomer()">Add Customer</button>
+<button onclick="uploadCustomersToCloud()">Save Customers to Cloud</button>
+<div id="dashboardSection">
+  <h2>My Customers</h2>
+<button onclick="signOut()">Sign Out</button>
+  <input
+  type="text"
+  id="searchCustomer"
+  placeholder="Search customers..."
+  oninput="displayCustomers()"
+>
+<select id="sortCustomers" onchange="displayCustomers()">
+  <option value="date">Sort by follow-up date</option>
+  <option value="name">Sort by name</option>
+  <option value="status">Sort by status</option>
+</select>
+<button onclick="backupCustomers()">Back Up My Data</button>
+
+<input type="file" id="backupFile" accept=".json,application/json">
+<button onclick="restoreCustomers()">Restore From Backup</button>
+
+  <ul id="customerList"></ul>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+const supabaseClient = window.supabase.createClient(
+  "https://qzilsqotsnyapmicahfp.supabase.co",
+  "sb_publishable_lZUoEA7NENfg9YNnLsZUpQ_Le4Lerns"
+);
+console.log("FollowUp Supabase connection ready!");
+    let customers = JSON.parse(
+      localStorage.getItem("followUpCustomers") || "null"
+    );
+
+    if (customers === null) {
+      let oldNames = JSON.parse(
+        localStorage.getItem("customers") || "[]"
+      );
+
+      customers = oldNames.map(function(name) {
+        return typeof name === "string"
+          ? { name: name, contacted: false, followUpDate: "" }
+          : name;
+      });
+    }
+
+// Make sure older customer records have the needed fields.
+    customers = customers.map(function(customer) {
+      return {
+cloudId: customer.cloudId || null,
+  name: customer.name,
+  contacted: customer.contacted || false,
+  followUpDate: customer.followUpDate || "",
+  notes: customer.notes || "",
+activities: customer.activities || [],
+reminderDate: customer.reminderDate || "",
+reminderNote: customer.reminderNote || "",
+completedReminders: customer.completedReminders || []
+};
+    });
+
+    let cloudSyncQueue = Promise.resolve();
+
+function saveCustomers() {
+  localStorage.setItem(
+    "followUpCustomers",
+    JSON.stringify(customers)
+  );
+
+  syncCustomersToCloud();
+}
+
+function syncCustomersToCloud() {
+  cloudSyncQueue = cloudSyncQueue.then(async function() {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+      return;
+    }
+
+    const userId = sessionData.session.user.id;
+
+    const rows = customers.map(function(customer) {
+      if (!customer.cloudId) {
+        customer.cloudId = crypto.randomUUID();
+      }
+
+      return {
+        id: customer.cloudId,
+        user_id: userId,
+        name: customer.name,
+        contacted: customer.contacted,
+        follow_up_date: customer.followUpDate || null,
+        notes: customer.notes || "",
+        data: customer
+      };
+    });
+
+    if (rows.length === 0) {
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("customers")
+      .upsert(rows);
+
+    if (error) {
+      console.log("Cloud sync error:", error.message);
+      return;
+    }
+
+    localStorage.setItem(
+      "followUpCustomers",
+      JSON.stringify(customers)
+    );
+
+    console.log("Cloud sync successful!");
+
+  }).catch(function(error) {
+    console.log("Cloud sync error:", error.message);
+  });
+}
+async function uploadCustomersToCloud() {
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    alert("Please sign in first.");
+    return;
+  }
+
+  const userId = sessionData.session.user.id;
+
+  const rows = customers.map(function(customer) {
+    return {
+      id: customer.cloudId,
+      user_id: userId,
+      name: customer.name,
+      contacted: customer.contacted,
+      follow_up_date: customer.followUpDate || null,
+      notes: customer.notes || "",
+      data: customer
+    };
+  });
+
+  const { error } = await supabaseClient
+    .from("customers")
+    .upsert(rows);
+
+  if (error) {
+    alert("Cloud upload error: " + error.message);
+    return;
+  }
+
+  saveCustomers();
+  alert("Customers uploaded successfully!");
+}
+
+async function loadCustomersFromCloud() {
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  if (!sessionData.session) {
+    alert("Please sign in first.");
+    return;
+  }
+
+  const userId = sessionData.session.user.id;
+
+  const { data, error } = await supabaseClient
+    .from("customers")
+    .select("*")
+    .eq("user_id", userId);
+
+  if (error) {
+    alert("Cloud loading error: " + error.message);
+    return;
+  }
+
+  customers = data.map(function(row) {
+    return {
+      ...row.data,
+      cloudId: row.id
+    };
+  });
+
+  saveCustomers();
+
+  displayCustomers();
+
+  alert("Customers loaded from cloud!");
+}
+
+    function displayCustomers() {
+    let now = new Date();
+
+let today =
+  now.getFullYear() + "-" +
+  String(now.getMonth() + 1).padStart(2, "0") + "-" +
+  String(now.getDate()).padStart(2, "0");
+    let dueReminders = customers.filter(function(customer) {
+  return customer.reminderDate &&
+    customer.reminderDate <= today;
+});
+
+let dueReminderArea = document.getElementById("dueReminders");
+
+dueReminderArea.innerHTML = "";
+
+dueReminders.forEach(function(customer) {
+  let reminderItem = document.createElement("p");
+console.log("Reminder date:", customer.reminderDate);
+  let cleanDate = customer.reminderDate.replace(/\s/g, "");
+
+let parts = cleanDate.split("-");
+
+let formattedDate =
+  new Date(
+    Number(parts[0]),
+    Number(parts[1]) - 1,
+    Number(parts[2])
+  ).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  });
+
+reminderItem.textContent =
+  formattedDate + " - " +
+  customer.name + " - " +
+  customer.reminderNote;
+  console.log("Reminder date:", customer.reminderDate);
+console.log("Today's date:", today);
+  let reminderDateClean =
+  customer.reminderDate.replace(/\s/g, "");
+
+if (reminderDateClean < today) {
+  reminderItem.className = "overdue-reminder";
+} else {
+  reminderItem.className = "today-reminder";
+}
+
+  dueReminderArea.appendChild(reminderItem);
+});
+
+if (dueReminders.length === 0) {
+  dueReminderArea.textContent = "No reminders due today.";
+}
+
+let dueToday = customers.filter(function(customer) {
+  return !customer.contacted &&
+    customer.followUpDate === today;
+});
+
+let reminderBox = document.getElementById("reminders");
+
+if (dueToday.length > 0) {
+  reminderBox.innerHTML = "<h3>🔔 Follow-up reminders</h3>";
+
+  dueToday.forEach(function(customer) {
+    let message = document.createElement("p");
+    message.textContent = customer.name + " needs a follow-up today!";
+    reminderBox.appendChild(message);
+  });
+} else {
+  reminderBox.innerHTML = "";
+}
+    
+
+document.getElementById("totalCustomers").textContent =
+  customers.length;
+
+document.getElementById("neededCustomers").textContent =
+  customers.filter(function(customer) {
+    return !customer.contacted;
+  }).length;
+
+document.getElementById("overdueCustomers").textContent =
+  customers.filter(function(customer) {
+    return !customer.contacted &&
+      customer.followUpDate &&
+      customer.followUpDate < today;
+  }).length;
+
+document.getElementById("contactedCustomers").textContent =
+  customers.filter(function(customer) {
+    return customer.contacted;
+  }).length;
+      let list = document.getElementById("customerList");
+      list.innerHTML = "";
+
+      let search = document.getElementById("searchCustomer").value.toLowerCase();
+
+let sortChoice = document.getElementById("sortCustomers").value;
+
+customers.sort(function(a, b) {
+  if (sortChoice === "name") {
+    return a.name.localeCompare(b.name);
+  }
+
+  if (sortChoice === "status") {
+    return Number(a.contacted) - Number(b.contacted);
+  }
+
+  if (!a.followUpDate) return 1;
+  if (!b.followUpDate) return -1;
+  return a.followUpDate.localeCompare(b.followUpDate);
+});
+let currentMonth = new Date().toISOString().slice(0, 7);
+let monthName = new Date().toLocaleString("en-US", {
+  month: "long",
+  year: "numeric"
+});
+
+let scheduledThisMonth = customers.filter(function(customer) {
+  return customer.followUpDate &&
+    customer.followUpDate.startsWith(currentMonth);
+}).length;
+
+let stillNeedFollowUp = customers.filter(function(customer) {
+  return !customer.contacted;
+}).length;
+
+let contactedCount = customers.filter(function(customer) {
+  return customer.contacted;
+}).length;
+let contactedThisMonth = customers.filter(function(customer) {
+  return customer.contactedDate &&
+    customer.contactedDate.startsWith(currentMonth);
+}).length;
+
+document.getElementById("monthlyReport").innerHTML =
+  "<h4>" + monthName + "</h4>" +
+  "<p>Follow-ups scheduled this month: " + scheduledThisMonth + "</p>" +
+  "<p>Still needing follow-up: " + stillNeedFollowUp + "</p>" +
+  "<p>Currently contacted: " + contactedCount + "</p>" +
+  "<p>Contacted this month: " + contactedThisMonth + "</p>";
+let communicationActivities = customers.reduce(function(all, customer) {
+  return all.concat(customer.activities || []);
+}, []);
+
+let thisMonthCommunications = communicationActivities.filter(function(activity) {
+  return activity.date && activity.date.startsWith(currentMonth);
+});
+
+let totalCommunications = thisMonthCommunications.length;
+
+let phoneCount = thisMonthCommunications.filter(function(activity) {
+  return (activity.method || "").toLowerCase() === "phone";
+}).length;
+
+let emailCount = thisMonthCommunications.filter(function(activity) {
+  return (activity.method || "").toLowerCase() === "email";
+}).length;
+
+let whatsappCount = thisMonthCommunications.filter(function(activity) {
+  return (activity.method || "").toLowerCase() === "whatsapp";
+}).length;
+
+let respondedCount = thisMonthCommunications.filter(function(activity) {
+  return (activity.response || "").trim().toLowerCase() === "yes";
+}).length;
+
+let noResponseCount = thisMonthCommunications.filter(function(activity) {
+  return (activity.response || "").trim().toLowerCase() === "no";
+}).length;
+let responseRate = totalCommunications > 0
+  ? Math.round((respondedCount / totalCommunications) * 100)
+  : 0;
+document.getElementById("communicationReport").innerHTML =
+  "<h4>" + monthName + "</h4>" +
+  "<p>Total customer contacts: " + totalCommunications + "</p>" +
+  "<p>Phone calls: " + phoneCount + "</p>" +
+  "<p>Emails: " + emailCount + "</p>" +
+  "<p>WhatsApp messages: " + whatsappCount + "</p>" +
+  "<p>Customers who responded: " + respondedCount + "</p>" +
+  "<p>Customers who did not respond: " + noResponseCount + "</p>";
+document.getElementById("responseRateReport").innerHTML =
+  "<h4>" + monthName + "</h4>" +
+  "<p>Total communications: " + totalCommunications + "</p>" +
+  "<p>Customers who responded: " + respondedCount + "</p>" +
+  "<p>Customers who did not respond: " + noResponseCount + "</p>" +
+  "<h3>Response Rate: " + responseRate + "%</h3>";
+let completedReportMonth = today.slice(0, 7);
+
+let completedReportMonthName = new Date(
+  Number(completedReportMonth.slice(0, 4)),
+  Number(completedReportMonth.slice(5, 7)) - 1,
+  1
+).toLocaleString("en-US", {
+  month: "long",
+  year: "numeric"
+});
+
+let completedThisMonth = [];
+
+customers.forEach(function(customer) {
+  if (customer.completedReminders) {
+    customer.completedReminders.forEach(function(reminder) {
+      if (
+        reminder.date &&
+        reminder.date.slice(0, 7) === completedReportMonth
+      ) {
+        completedThisMonth.push({
+          customerName: customer.name,
+          date: reminder.date,
+          note: reminder.note
+        });
+      }
+    });
+  }
+});
+
+let completedReport = document.getElementById(
+  "completedRemindersReport"
+);
+
+completedReport.innerHTML =
+  "<h4>" + completedReportMonthName + "</h4>" +
+  "<p>Reminders completed this month: " +
+  completedThisMonth.length + "</p>";
+
+if (completedThisMonth.length > 0) {
+  completedThisMonth.forEach(function(reminder) {
+    let entry = document.createElement("p");
+
+    entry.textContent =
+      reminder.date + " - " +
+      reminder.customerName + " - " +
+      reminder.note;
+
+    completedReport.appendChild(entry);
+  });
+} else {
+  let empty = document.createElement("p");
+  empty.textContent =
+    "No reminders completed this month yet.";
+
+  completedReport.appendChild(empty);
+  let performanceReport = document.getElementById(
+  "customerPerformanceReport"
+);
+
+performanceReport.innerHTML = "";
+
+let contactedCustomers = customers.filter(function(customer) {
+  return customer.contacted;
+}).length;
+
+let totalCustomers = customers.length;
+
+let conversionRate = totalCustomers > 0
+  ? Math.round((contactedCustomers / totalCustomers) * 100)
+  : 0;
+
+document.getElementById("conversionRate").innerHTML =
+  "<h3>Customer Conversion Rate</h3>" +
+  "<h2>" + conversionRate + "%</h2>" +
+  "<p>Customers contacted: " +
+  contactedCustomers + " out of " +
+  totalCustomers + "</p>";
+console.log("Conversion rate:", conversionRate);
+customers.forEach(function(customer) {
+
+  let completedCount = 0;
+
+  if (customer.completedReminders) {
+    completedCount = customer.completedReminders.length;
+  }
+
+  let customerStatus = customer.contacted
+    ? "Contacted"
+    : "Needs follow-up";
+
+  let entry = document.createElement("p");
+
+  entry.textContent =
+    customer.name +
+    " - Reminders completed: " +
+    completedCount +
+    " - Status: " +
+    customerStatus;
+
+  performanceReport.appendChild(entry);
+
+});
+}
+"<h4>" + monthName + "</h4>" +
+  "<p>Follow-ups scheduled this month: " + scheduledThisMonth + "</p>" +
+  "<p>Still needing follow-up: " + stillNeedFollowUp + "</p>" +
+  "<p>Currently contacted: " + contactedCount + "</p>" +
+"<p>Contacted this month: " + contactedThisMonth + "</p>";
+customers.filter(function(customer) {
+  return customer.name.toLowerCase().includes(search);
+}).forEach(function(customer) {
+        let item = document.createElement("li");
+
+        item.appendChild(document.createTextNode(
+          customer.name + " - " +
+          (customer.contacted ? "Contacted" : "Follow up needed") +
+          " - Follow-up date: " +
+          (customer.followUpDate || "Not set") + " "
+        ));
+        if (
+  customer.followUpDate &&
+  customer.followUpDate < new Date().toISOString().split("T")[0] &&
+  !customer.contacted
+) {
+  let overdue = document.createElement("strong");
+  overdue.textContent = " OVERDUE!";
+  overdue.style.color = "red";
+  item.appendChild(overdue);
+}
+let editButton = document.createElement("button");
+editButton.textContent = "Edit Date";
+
+editButton.onclick = function() {
+  let newDate = prompt("Enter new date (YYYY-MM-DD):");
+
+  if (newDate === null || newDate === "") {
+    return;
+  }
+
+  customer.followUpDate = newDate;
+  saveCustomers();
+  displayCustomers();
+};
+
+item.appendChild(editButton);
+let notesButton = document.createElement("button");
+notesButton.textContent = "Edit Notes";
+
+notesButton.onclick = function() {
+  let newNotes = prompt(
+    "Enter notes for " + customer.name + ":",
+    customer.notes || ""
+  );
+
+  if (newNotes === null) {
+    return;
+  }
+
+  customer.notes = newNotes;
+  saveCustomers();
+  displayCustomers();
+};
+
+item.appendChild(notesButton);
+let notesDisplay = document.createElement("p");
+
+notesDisplay.textContent = customer.notes
+  ? "Notes: " + customer.notes
+  : "Notes: None yet";
+
+item.appendChild(notesDisplay);
+        let contactButton = document.createElement("button");
+        contactButton.textContent = customer.contacted
+          ? "Mark Needed"
+          : "Mark Contacted";
+
+        contactButton.onclick = function() {
+       
+  customer.contacted = !customer.contacted;
+  if (customer.contacted) {
+  customer.contactedDate = new Date().toISOString().slice(0, 10);
+} else {
+  customer.contactedDate = "";
+}
+
+  let message = document.getElementById("message");
+
+if (customer.contacted) {
+  message.textContent = customer.name + " marked as contacted!";
+} else {
+  message.textContent = customer.name + " marked as needing follow-up.";
+}
+setTimeout(function() {
+  document.getElementById("message").textContent = "";
+}, 3000);
+  saveCustomers();
+  displayCustomers();
+};
+
+item.appendChild(contactButton);
+let activityButton = document.createElement("button");
+activityButton.textContent = "Add Activity";
+
+activityButton.onclick = function() {
+  let method = prompt(
+  "How did you contact " + customer.name +
+  "? Phone, Email, WhatsApp, or In person?"
+);
+
+if (method === null || method.trim() === "") {
+  return;
+}
+
+let response = prompt(
+  "Did the customer respond?"
+);
+
+if (response === null) {
+  return;
+}
+
+let activity = prompt(
+  "What did you discuss with " + customer.name + "?"
+);
+
+  if (activity === null || activity.trim() === "") {
+    return;
+  }
+
+  if (!customer.activities) {
+    customer.activities = [];
+  }
+
+  customer.activities.push({
+  date: new Date().toISOString().slice(0, 10),
+  method: method.trim(),
+  response: response.trim(),
+  note: activity.trim()
+});
+
+  saveCustomers();
+  displayCustomers();
+};
+
+item.appendChild(activityButton);
+let reminderButton = document.createElement("button");
+reminderButton.textContent = "Set Reminder";
+
+reminderButton.onclick = function() {
+  let reminderDate = prompt(
+    "Enter reminder date (YYYY-MM-DD):"
+  );
+
+  if (!reminderDate) {
+    return;
+  }
+
+  let reminderNote = prompt(
+    "What should you remember?"
+  );
+
+  if (reminderNote === null) {
+    return;
+  }
+
+  customer.reminderDate = reminderDate;
+  customer.reminderNote = reminderNote;
+
+  saveCustomers();
+  displayCustomers();
+};
+
+item.appendChild(reminderButton);
+let completeReminderButton = document.createElement("button");
+
+completeReminderButton.textContent = "Mark Reminder Completed";
+
+completeReminderButton.onclick = function() {
+
+  if (!customer.completedReminders) {
+    customer.completedReminders = [];
+  }
+
+  customer.completedReminders.push({
+    date: new Date().toISOString().slice(0, 10),
+    reminderDate: customer.reminderDate,
+    note: customer.reminderNote
+  });
+
+  customer.reminderDate = "";
+  customer.reminderNote = "";
+
+  saveCustomers();
+  displayCustomers();
+};
+
+item.appendChild(completeReminderButton);
+let completedDisplay = document.createElement("div");
+
+completedDisplay.innerHTML = "<strong>Completed Reminder History:</strong>";
+
+if (customer.completedReminders &&
+    customer.completedReminders.length > 0) {
+
+  customer.completedReminders.forEach(function(reminder) {
+    let entry = document.createElement("p");
+
+    entry.textContent =
+      reminder.date + " - " +
+      reminder.note;
+
+    completedDisplay.appendChild(entry);
+  });
+
+} else {
+  let empty = document.createElement("p");
+  empty.textContent = "No completed reminders yet.";
+  completedDisplay.appendChild(empty);
+}
+
+item.appendChild(completedDisplay);
+let reminderDisplay = document.createElement("p");
+
+if (customer.reminderDate) {
+  reminderDisplay.textContent =
+    "Reminder: " + customer.reminderDate +
+    " - " + customer.reminderNote;
+} else {
+  reminderDisplay.textContent = "No reminder set.";
+}
+
+item.appendChild(reminderDisplay);
+let activityDisplay = document.createElement("div");
+activityDisplay.innerHTML = "<strong>Activity History:</strong>";
+
+if (customer.activities && customer.activities.length > 0) {
+  customer.activities.forEach(function(activity) {
+    let entry = document.createElement("p");
+    entry.textContent =
+  activity.date + " - " +
+  (activity.method || "Activity") + " - " +
+  (activity.response || "No response recorded") + " - " +
+  activity.note;
+    activityDisplay.appendChild(entry);
+  });
+} else {
+  let empty = document.createElement("p");
+  empty.textContent = "No activities yet.";
+  activityDisplay.appendChild(empty);
+}
+
+item.appendChild(activityDisplay);
+
+        let removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+
+        removeButton.onclick = async function() {
+  if (!confirm("Are you sure you want to remove " + customer.name + "?")) {
+    return;
+  }
+
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    alert("Please sign in first.");
+    return;
+  }
+
+  await cloudSyncQueue;
+
+  if (customer.cloudId) {
+    const { error } = await supabaseClient
+      .from("customers")
+      .delete()
+      .eq("id", customer.cloudId)
+      .eq("user_id", sessionData.session.user.id);
+
+    if (error) {
+      alert("Could not delete customer: " + error.message);
+      return;
+    }
+  }
+
+  customers = customers.filter(function(other) {
+    return other !== customer;
+  });
+
+  saveCustomers();
+  displayCustomers();
+
+  alert("Customer removed successfully!");
+};
+
+        item.appendChild(removeButton);
+        list.appendChild(item);
+      });
+    }
+
+    function addCustomer() {
+      let input = document.getElementById("customerName");
+      let name = input.value.trim();
+      let date = document.getElementById("followUpDate").value;
+
+      if (name === "") {
+        alert("Please enter a customer name.");
+        return;
+      }
+      if (customers.length >= 5) {
+  alert("Free plan limit reached! Upgrade to Pro to add more customers.");
+  return;
+}
+
+      customers.push({
+        name: name,
+        contacted: false,
+        followUpDate: date
+      });
+
+      saveCustomers();
+      input.value = "";
+      document.getElementById("followUpDate").value = "";
+      displayCustomers();
+    }
+
+    saveCustomers();
+    displayCustomers();
+
+function backupCustomers() {
+  let backupData = JSON.stringify(customers, null, 2);
+
+  let file = new Blob(
+    [backupData],
+    { type: "application/json" }
+  );
+
+  let link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "followup-backup.json";
+  link.click();
+
+  
+  URL.revokeObjectURL(link.href);
+}
+
+function restoreCustomers() { 
+  let fileInput = document.getElementById("backupFile");
+  let file = fileInput.files[0];
+
+  if (!file) {
+    alert("Please choose your backup file first.");
+    return;
+  }
+
+let reader = new FileReader();
+
+  reader.onload = function() {
+    try {
+      let restored = JSON.parse(reader.result);
+
+      if (!Array.isArray(restored)) {
+        throw new Error("Invalid backup");
+      }
+
+      let valid = restored.every(function(customer) {
+        return customer &&
+          typeof customer.name === "string" &&
+          typeof customer.contacted === "boolean" &&
+          typeof customer.followUpDate === "string";
+      });
+
+      if (!valid) {
+        throw new Error("Invalid customer records");
+      }
+
+      if (!confirm(
+        "Replace the test app's customer list with " +
+        restored.length + " saved records?"
+      )) {
+        return;
+      }
+
+      customers = restored;
+      saveCustomers();
+      displayCustomers();
+
+      alert("Backup restored successfully!");
+    } catch (error) {
+      alert("That file is not a valid FollowUp backup.");
+    }
+  };
+
+  reader.readAsText(file);
+}
+function downloadMonthlyReport() {
+  let report = document.getElementById("monthlyReport").innerText;
+
+  let file = new Blob([report], {
+    type: "text/plain"
+  });
+
+  let link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "FollowUp-Monthly-Report.txt";
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+}
+function changeCompanyName() {
+  let newName = prompt("Enter your business name:");
+
+  if (newName === null || newName.trim() === "") {
+    return;
+  }
+
+  document.getElementById("companyName").textContent =
+    newName.trim();
+    localStorage.setItem("companyName", newName.trim());
+}
+let savedCompanyName = localStorage.getItem("companyName");
+
+if (savedCompanyName) {
+  document.getElementById("companyName").textContent =
+    savedCompanyName;
+}
+async function signUp() {
+alert("Sign up button is working!");
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  } else {
+    document.getElementById("authMessage").textContent =
+      "Account created! Check your email to confirm your account.";
+  }
+}
+
+async function signIn() {
+  alert("Sign in function is running!");
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  } else {
+    document.getElementById("authMessage").textContent =
+      "Welcome back! You are signed in.";
+const { data: sessionData } =
+  await supabaseClient.auth.getSession();
+
+console.log("Signed-in user:", sessionData.session.user.id);
+
+await loadCustomersFromCloud();
+
+document.getElementById("authSection").style.display = "none";
+document.getElementById("dashboardSection").style.display = "block";
+  }
+}
+
+async function signOut() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    document.getElementById("authMessage").textContent = error.message;
+    return;
+  }
+
+  document.getElementById("dashboardSection").style.display = "none";
+  document.getElementById("authSection").style.display = "block";
+  document.getElementById("authMessage").textContent = "You have signed out.";
+}
+
+async function checkLogin() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.log(error.message);
+    return;
+  }
+
+  if (data.session) {
+    document.getElementById("authSection").style.display = "none";
+    document.getElementById("dashboardSection").style.display = "block";
+
+    await loadCustomersFromCloud();
+
+  } else {
+    document.getElementById("authSection").style.display = "block";
+    document.getElementById("dashboardSection").style.display = "none";
+  }
+}
+alert(typeof signUp);
+checkLogin();
+</script>
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
